@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Harbor — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="dot a"></span><span class="dot b"></span></div>
+      <div>
+        <h1>Twinlight Harbor</h1>
+        <p id="sceneName">Harbor Market at Dawn</p>
+      </div>
+    </div>
+    <div class="hud-stats" role="status" aria-live="polite">
+      <div class="stat big" id="leftStat"><label>LEFT</label><strong id="leftCount">8</strong></div>
+      <div class="stat"><label>FOUND</label><strong id="foundCount">0 / 8</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="scoreCount">0</strong></div>
+      <div class="stat"><label>TIME</label><strong id="timeCount">0:00</strong></div>
+      <div class="stat"><label>MISTAKES</label><strong id="mistakeCount">0</strong></div>
+    </div>
+    <nav class="hud-tools" aria-label="Game tools">
+      <button id="hintBtn" type="button" title="Hint (H)">Hint <span id="hintCount">3</span></button>
+      <button id="lensBtn" type="button" title="Magnifier (M)" aria-pressed="false">Lens</button>
+      <button id="pauseBtn" type="button" title="Pause (P)">Pause</button>
+      <button id="helpBtn" type="button" title="How to play (?)">Help</button>
+      <button id="muteBtn" type="button" title="Sound on/off" aria-pressed="false">Sound</button>
+      <button id="menuBtn" type="button" title="Scene gallery">Scenes</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <figure class="panel" id="panelLeft">
+      <canvas id="canvasLeft" width="600" height="520" tabindex="0" aria-label="Original picture. Click a difference, or use arrow keys and Enter."></canvas>
+      <figcaption class="panel-tag">ORIGINAL</figcaption>
+    </figure>
+    <div id="divider" aria-hidden="true"><span id="dividerBadge">8</span></div>
+    <figure class="panel" id="panelRight">
+      <canvas id="canvasRight" width="600" height="520" tabindex="0" aria-label="Twin picture. Click a difference, or use arrow keys and Enter."></canvas>
+      <figcaption class="panel-tag twin">TWIN</figcaption>
+    </figure>
+
+    <section id="overlay" class="overlay">
+      <div class="card" id="overlayCard"></div>
+    </section>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer id="footbar">
+    <div id="pips" aria-label="Differences found progress"></div>
+    <p id="footHint">Click either picture where they differ &middot; Arrow keys + Enter also work &middot; <b>H</b> hint &middot; <b>M</b> magnifier &middot; <b>Tab</b> switch picture</p>
+    <div id="sceneProgress">Scene 1 of 4</div>
+  </footer>
+</div>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
